@@ -8,14 +8,17 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
     server_socket.listen()
     print("Server is listening...")
 
-    conn, addr = server_socket.accept()
-    with conn:
-        data = conn.recv(1024).decode()
-        message, certificate = data.split("|")
-
-        if certificate == "VALID_CERT":
-            print("Valid certificate received")
-            conn.sendall(b"Authentication successful")
+    client_connection, addr = server_socket.accept()
+    with client_connection:
+        received_data = client_connection.recv(1024).decode()
+        message, certificate = received_data.split("|")
+        if message != "":
+            if certificate == "VALID_CERT":
+                print("Valid certificate received")
+                client_connection.sendall(b"Authentication successful")
+            else:
+                print("Invalid certificate")
+                client_connection.sendall(b"Authentication failed")
         else:
-            print("Invalid certificate")
-            conn.sendall(b"Authentication failed")
+            print('No message received')
+            client_connection.sendall(b"No message received")
