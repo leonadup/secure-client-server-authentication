@@ -4,7 +4,7 @@ import re
 HOST = '127.0.0.1'  # localhost
 PORT = 65432        # port non utilisé
 
-with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket: 
     server_socket.bind((HOST, PORT))
     server_socket.listen()
     print("Server is listening...")
@@ -23,3 +23,5 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
         else:
             print('No message received')
             client_connection.sendall(b"No message received")
+
+# Give response for client based on certificate validity

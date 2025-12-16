@@ -20,3 +20,8 @@ This project was inspired by my internship at Enedis, where I worked on the migr
 - Basic client–server communication
 - Fundamentals of authentication and PKI
 - Network security concepts
+
+## Design choices
+- I chose to implement a simple authentication mechanism to better understand how client–server communication works.
+- The certificate validation is intentionally basic, as this project focuses on learning concepts rather than real-world security.
+- In the future, this project could be improved by using real certificates and encryption mechanisms.
