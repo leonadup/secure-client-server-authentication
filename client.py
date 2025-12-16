@@ -5,7 +5,9 @@ PORT = 65432
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
     client_socket.connect((HOST, PORT))
-    client_socket.sendall(b"Hello server")
-    data = client_socket.recv(1024)
+    message = "Hello server"
+    certificate = "VALID_CERT"
 
-print("Received from server:", data.decode())
+    data_to_send = f"{message}|{certificate}"
+    client_socket.sendall(data_to_send.encode())
+
